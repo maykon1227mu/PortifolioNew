@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap');
+
+@font-face {
+    font-family: 'Conde';
+    src: url(./assets/fonts/conde.ttf);
+}
+
+
+.habilits {
+    display: flex;
+    flex-direction: column;
+    padding-top: 25vh;
+    width: 100%;
+    height: 75vh;
+    background-color: black;
+    font-family: 'julius sans one', sans-serif;
+}
+
+.content-title {
+    margin-left: 80px;
+    color: white;
+    margin-bottom: 10vh;
+}
+
+.content-title h1 {
+    font-weight: 250;
+    font-size: 2.5vw;
+}
+
+.content-title h3 {
+    color: #5f5f5f;
+    font-weight: 200;
+    font-size: 0.8vw;
+    margin-top: 10px;
+    transition: 0.5s;
+}
+
+.content-title h3:hover {
+    color: white;
+    cursor: default;
+}
+
+.content-itens {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    height: 20vh;
+    gap: 8vw;
+    margin-left: 80px;
+}
+
+.content-itens .item-habilit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+
+}
+
+.content-itens .item-habilit:hover {
+    gap: 30px;
+    animation: PingPong 0.5s cubic-bezier(0.2, 0.46, 0.45, 0.94) both;
+}
+
+.content-itens .item-habilit::before {
+    content: '';
+    position: absolute;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0);
+    z-index: 0;
+    bottom: -30px;
+    animation: BallSlide 7s ease infinite;
+    animation-delay: 0s;
+
+}
+
+#item-habilit-1::before {
+    animation-delay: 0.1s;
+}
+
+#item-habilit-2::before {
+    animation-delay: 0.3s;
+}
+
+#item-habilit-3::before {
+    animation-delay: 0.5s;
+}
+
+#item-habilit-4::before {
+    animation-delay: 0.7s;
+}
+
+#item-habilit-5::before {
+    animation-delay: 0.9s;
+}
+
+#item-habilit-6::before {
+    animation-delay: 1.1s;
+}
+
+#item-habilit-7::before {
+    animation-delay: 1.3s;
+}
+
+.content-itens .item-habilit h2 {
+    font-size: 1vw;
+    font-weight: 300;
+}
+
+.content-itens .item-habilit img {
+    width: 4em;
+    transition: all 0.3s ease-in-out;
+}
+
+.content-itens .item-habilit:hover img {
+    transform: scale(1.7);
+
+}
+
+@keyframes PingPong {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes BallSlide {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+        background-color: white;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+/* O container geral do popup (fundo escuro/overlay) */
+.popup-habilits {
+    position: fixed; /* Fixa na tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro */
+    display: none; /* Escondido por padrão */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Garante que fique em cima de tudo */
+    animation: animeEntrada 0.7s ease-in-out forwards; /* Dura 0.5 segundos */
+    
+}
+
+/* Quando o React adiciona a classe .opened, ele aparece */
+.popup-habilits.opened {
+    display: flex; /* Muda para flex para centralizar o conteúdo */
+}
+
+/* O conteúdo de cada linguagem */
+.popup-content-all {
+    position: relative;
+    height: 60vh;
+    width: 50vw;
+    background-color: rgb(34, 34, 34);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    /* Se você tiver animações, elas vão aqui */
+}
+
+/* Se o seu CSS antigo dependia da classe .show para aparecer */
+.popup-content-all.show {
+    display: block; 
+    /* ou opacity: 1; dependendo de como você fez antes */
+}
+
+.popup-content-all h2 {
+    color: white;
+    margin-top: 40px;
+}
+
+.popup-button-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.popup-projects {
+    display: grid;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    grid-template-rows: repeat(3, 1fr);
+    height: auto;
+    
+}
+.popup-projects h1 {
+    font-family: 'Conde';
+    font-weight: 200;
+    font-size: 4em;
+}
+.popup-project {
+    width: 25vw;
+    height: 25vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s;
+
+    gap: 20px;
+}
+
+.container-circle {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-circle img {
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+}
+
+.popup-projects h2 {
+    width: 50%;
+}
+
+.description-popup {
+    color: white;
+    margin-top: 40px;
+    margin-left: 20%;
+    width: 50%;
+    text-align: left;
+}
+
+.habilits-popup {
+    color: white;
+    margin-top: 50px;
+    margin-left: 50%;
+    width: 50%;
+    text-align: left;
+}
+
+.function-popup {
+    padding: 8px 10px;
+    font-size: 0.9em;
+
+    bottom: 40px;
+
+
+    border-radius: 20px;
+}
+.function-popup2 {
+    padding: 8px 10px;
+    font-size: 0.9em;
+
+    bottom: 40px;
+
+
+    border-radius: 20px;
+}
+
+
+@keyframes animeEntrada {
+    0% {
+        transform: translateY(0px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+
+

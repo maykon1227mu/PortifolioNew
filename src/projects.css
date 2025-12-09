@@ -1,0 +1,109 @@
+/* Container do Grid */
+.projects-container {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    background-color: #0f0f0f;
+    width: 100%;
+    height: 85vh;
+    padding-top: 15vh;
+    font-family: 'conde';
+}
+
+.projects-container h1 {
+    position: absolute;
+    top: 5vh;
+    left: 50px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    font-weight: 200;
+    font-size: 2.5em;
+}
+.projects-container h2 {
+    position: absolute;
+    top: 12vh;
+    left: 50px;
+    text-align: center;
+    color: rgb(121, 121, 121);
+    font-weight: 200;
+    font-size: 1em;
+}
+
+/* O Cartão do Projeto */
+.project {
+    display: flex;
+    flex-direction: column; /* Organiza ícones e texto um em cima do outro */
+    justify-content: flex-end; /* Empurra tudo para o fundo do cartão */
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: relative; /* Importante para contextos de z-index */
+    overflow: hidden; /* Garante que nada saia do card */
+    filter: grayscale(0.9);
+    cursor: pointer;
+}
+
+/* Efeito Hover */
+.project::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%; 
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    opacity: 0; 
+    transition: opacity 0.4s ease;
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+.project:hover::after,
+.project.expanded::after {
+    opacity: 1;
+}
+
+.description-projects {
+    position: relative;
+    z-index: 2;
+    transition: 1s;
+}
+
+.container-icons {
+    position: relative;
+    font-size: 1.7em;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px; 
+    transition: 0.3s ease-in-out; 
+    z-index: 2;
+    opacity: 0;
+}
+.project:hover .container-icons {
+    opacity: 1;
+}
+
+.description-projects {
+    height: 0;
+    opacity: 0;
+    overflow: hidden; 
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    
+    /* Cores e Texto */
+    color: white;
+    text-align: center;
+    font-size: 1.2em;
+    width: 90%; /* Para não colar nas bordas */
+}
+
+/* ESTADO FINAL (Quando o React adiciona a classe .up-description) */
+.description-projects.up-description {
+    height: auto; /* Deixa o texto ocupar o espaço que precisa */
+    opacity: 1;
+    transform: translateY(0);
+    margin-bottom: 20px; /* Espaço do fundo do card */
+    
+    /* O atraso mágico para não tremer na animação de abrir */
+    transition-delay: 0.3s; 
+}

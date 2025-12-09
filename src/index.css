@@ -1,0 +1,21 @@
+* {
+    padding: 0;
+    margin: 0;
+
+}
+
+body {
+    overflow-x: hidden;
+    color: white;
+}
+
+#c {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    border: none;
+    pointer-events: none;
+}

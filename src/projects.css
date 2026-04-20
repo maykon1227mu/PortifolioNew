@@ -5,7 +5,7 @@
     grid-template-columns: repeat(4, 1fr);
     background-color: #0f0f0f;
     width: 100%;
-    height: 85vh;
+    height: 100vh;
     padding-top: 15vh;
     font-family: 'conde';
 }
@@ -78,6 +78,9 @@
     transition: 0.3s ease-in-out; 
     z-index: 2;
     opacity: 0;
+}
+.container-icons a {
+    color: #FFF;
 }
 .project:hover .container-icons {
     opacity: 1;

@@ -2,7 +2,7 @@ import './projects.css'
 import { motion } from 'framer-motion' // Importe isso
 
 // Recebe também o onClick e se está expandido ou não
-function ProjectContainer({ UrlBackground, isExpanded, onExpand, DescriptionProject }) {
+function ProjectContainer({ UrlBackground, isExpanded, onExpand, DescriptionProject, LinkGit, LinkChrome }) {
 
 
 
@@ -28,8 +28,8 @@ function ProjectContainer({ UrlBackground, isExpanded, onExpand, DescriptionProj
             }}
         >
             <motion.div className='container-icons' layout="position"> {/* Anima os ícones junto */}
-                <i className="bi bi-github"></i>
-                <i className="bi bi-browser-chrome"></i>
+                <a target='blank' href={LinkGit} ><i className="bi bi-github" href></i></a>
+                <a target='blank' href={LinkChrome} ><i className="bi bi-browser-chrome"></i></a>
             </motion.div>
             <motion.div
             layout
